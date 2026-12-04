@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sklep – Rusinowo 27A</title>
+<style>
+:root{--bg:#faf7f2;--surface:#fff;--text:#2a2420;--muted:#6f655c;--accent:#c8501e;--accent-text:#fff;--line:#e8e0d5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--surface:#26221e;--text:#f3ede6;--muted:#a79d92;--accent:#ef7b45;--accent-text:#1b1815;--line:#38322c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1815;--surface:#26221e;--text:#f3ede6;--muted:#a79d92;--accent:#ef7b45;--accent-text:#1b1815;--line:#38322c;color-scheme:dark}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:700 1.25rem Georgia,serif}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{padding:56px 0 64px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:14ch}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:46ch;margin:18px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:.85rem;padding:4px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);margin-bottom:18px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section h2{font-size:1.9rem;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .ico{font-size:2rem}
+.card h3{font-size:1.15rem;margin:10px 0 6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+tr.today td{color:var(--accent)}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<script>
+/* =====================================================================
+   ✏️  TU EDYTUJESZ STRONĘ – zmieniaj tylko teksty w cudzysłowach "..."
+   ===================================================================== */
+const SKLEP = {
+  nazwa: "Sklep Rusinowo",      // ← wpisz nazwę sklepu
+  haslo: "Świeże produkty i życzliwa obsługa – tuż obok Ciebie.",
+  opis: "Rodzinny sklep w sercu wsi. Codziennie dla Was: świeże pieczywo, nabiał, warzywa i wszystko, czego potrzeba na co dzień.",
+  adres: "Rusinowo 27A",
+  email: "",                                  // ← opcjonalnie, zostaw "" jeśli brak
+  komunikat: "Zapraszamy codziennie!",        // ← mała plakietka nad tytułem ("" = ukryj)
+
+  // Godziny: kolejność pon → niedziela
+  godziny: [
+    ["Poniedziałek", "6:00 – 18:00"],
+    ["Wtorek",       "6:00 – 18:00"],
+    ["Środa",        "6:00 – 18:00"],
+    ["Czwartek",     "6:00 – 18:00"],
+    ["Piątek",       "6:00 – 18:00"],
+    ["Sobota",       "6:00 – 18:00"],
+    ["Niedziela",    "9:00 – 16:00"]
+  ],
+
+  // Oferta: [ikona, tytuł, opis] – dodawaj / usuwaj linijki
+  oferta: [
+    ["🍞", "Pieczywo",        "Świeże każdego dnia rano."],
+    ["🥛", "Nabiał",          "Mleko, sery, jogurty, masło."],
+    ["🥕", "Warzywa i owoce", "Sezonowe, od lokalnych dostawców."],
+    ["🥩", "Wędliny i mięso", "Sprawdzone, dobre jakościowo."],
+    ["🧴", "Chemia domowa",   "Środki czystości i higiena."],
+    ["🍬", "Słodycze i napoje","Coś na osłodę dnia."]
+  ]
+};
+/* ===================== KONIEC EDYCJI ===================== */
+</script>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"></div>
+    <a class="btn ghost" href="#kontakt">Kontakt</a>
+  </header>
+
+  <div class="hero">
+    <span class="badge" id="badge"></span>
+    <h1 id="haslo"></h1>
+    <p id="opis"></p>
+    <div class="row">
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Jak dojechać</a>
+    </div>
+  </div>
+
+  <section id="oferta">
+    <h2>Co u nas kupisz</h2>
+    <div class="grid" id="oferta-grid"></div>
+  </section>
+
+  <section id="kontakt">
+    <div class="two">
+      <div>
+        <h2>Godziny otwarcia</h2>
+        <table id="godziny"></table>
+      </div>
+      <div>
+        <h2>Odwiedź nas</h2>
+        <p id="adres" style="font-size:1.15rem;margin:0 0 10px"></p>
+        <p id="mail" style="margin:0 0 20px"></p>
+        <a class="btn" id="mapBtn2" href="#" target="_blank" rel="noopener">Otwórz w mapach</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const S = SKLEP;
+const mapUrl = "https://www.google.com/maps/place/Sklep+spo%C5%BCywczy/@53.6231676,18.7872648,15z/data=!4m15!1m8!3m7!1s0x46fe2e66b884da89:0x10ddf0234bb536ae!2s76-107+Rusinowo!3b1!8m2!3d54.5107126!4d16.5122934!16s%2Fm%2F05p3yc1!3m5!1s0x4702c76ec57c052b:0xd69f3402845fb2aa!8m2!3d53.6230437!4d18.7824237!16s%2Fg%2F11fk1l7dz2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" + encodeURIComponent(S.adres + ", Polska");
+
+document.title = S.nazwa + " – " + S.adres;
+$("logo").textContent = S.nazwa;
+$("haslo").textContent = S.haslo;
+$("opis").textContent = S.opis;
+if (S.komunikat) $("badge").textContent = S.komunikat; else $("badge").remove();
+$("mapBtn").href = mapUrl;
+$("mapBtn2").href = mapUrl;
+$("adres").textContent = "📍 " + S.adres;
+if (S.email) $("mail").innerHTML = "✉️ <a href='mailto:" + S.email + "'>" + S.email + "</a>"; else $("mail").remove();
+$("foot").textContent = "© " + new Date().getFullYear() + " " + S.nazwa + " · " + S.adres;
+
+$("oferta-grid").innerHTML = S.oferta.map(o =>
+  "<div class='card'><div class='ico'>" + o[0] + "</div><h3>" + o[1] + "</h3><p>" + o[2] + "</p></div>").join("");
+
+const today = (new Date().getDay() + 6) % 7;
+$("godziny").innerHTML = S.godziny.map((g, i) =>
+  "<tr" + (i === today ? " class='today'" : "") + "><td>" + g[0] + "</td><td>" + g[1] + "</td></tr>").join("");
+</script>
+</body>
+</html>
